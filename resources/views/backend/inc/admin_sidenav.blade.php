@@ -1129,14 +1129,14 @@
                         </li>
                         @endcan
 
-                        @can('view_all_custom_alerts')
+                        {{-- @can('view_all_custom_alerts')
                         <li class="aiz-side-nav-item">
                             <a href="{{route('custom-alerts.index')}}"
                                 class="aiz-side-nav-link {{ areActiveRoutes(['custom-alerts.index', 'custom-alerts.create', 'custom-alerts.edit'])}}">
                                 <span class="aiz-side-nav-text">{{ translate('Custom Alert') }}</span>
                             </a>
                         </li>
-                        @endcan
+                        @endcan --}}
                         {{-- @can('manage_email_templates')
                         <li class="aiz-side-nav-item">
                             <a href="javascript:void(0);" class="aiz-side-nav-link">
@@ -1170,7 +1170,7 @@
                         @endcan --}}
 
 
-                        @canany(['notification_settings','view_all_notification_types','send_custom_notification', 'view_custom_notification_history'])
+                        {{-- @canany(['notification_settings','view_all_notification_types','send_custom_notification', 'view_custom_notification_history'])
                         <li class="aiz-side-nav-item">
                             <a href="javascript:void(0);" class="aiz-side-nav-link">
                                 <span class="aiz-side-nav-text">{{translate('Notification')}}</span>
@@ -1208,7 +1208,7 @@
                                 @endcan
                             </ul>
                         </li>
-                        @endcanany
+                        @endcanany --}}
 
                         @if (get_setting('coupon_system') == 1 && auth()->user()->can('view_all_coupons') )
                         <li class="aiz-side-nav-item">

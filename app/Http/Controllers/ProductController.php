@@ -317,12 +317,6 @@ class ProductController extends Controller
         return view('backend.product.products.edit', compact('product', 'categories', 'tags', 'lang', 'variantImages'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function seller_product_edit(Request $request, $id)
     {
         $product = Product::findOrFail($id);
@@ -340,13 +334,6 @@ class ProductController extends Controller
         return view('backend.product.products.edit', compact('product', 'categories', 'tags', 'lang'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(ProductRequest $request, Product $product)
     {
         $request->merge(['is_preorder' => $request->has('is_preorder') ? 1 : 0]);
@@ -358,14 +345,10 @@ class ProductController extends Controller
 
         $request->merge(['product_id' => $product->id]);
 
-        //Product categories
         $product->categories()->sync($request->category_ids);
 
-
-        //Product Stock
         $product->stocks()->delete();
         
-        // For variant products, calculate current_stock from variants
         if ($product->variant_product) {
             $request->merge(['current_stock' => 0]); // Set to 0 as it will be calculated from variants
         }

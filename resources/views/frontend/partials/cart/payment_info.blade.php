@@ -34,7 +34,7 @@
 
         <!-- Cash Payment -->
         @if (get_setting('cash_payment') == 1)
-            @php
+            {{-- @php
                 $digital = 0;
                 $cod_on = 1;
                 foreach ($carts as $cartItem) {
@@ -46,7 +46,24 @@
                         $cod_on = 0;
                     }
                 }
-            @endphp
+            @endphp --}}
+            @php
+    $digital = 0;
+    $cod_on = 1;
+    foreach ($carts as $cartItem) {
+        $product = get_single_product($cartItem['product_id']);
+
+        // সমাধান: প্রথমে $product ভেরিয়েবলটি চেক করুন
+        if ($product) { 
+            if ($product['digital'] == 1) {
+                $digital = 1;
+            }
+            if ($product['cash_on_delivery'] == 0) {
+                $cod_on = 0;
+            }
+        }
+    }
+@endphp
             @if ($digital != 1 && $cod_on == 1 && !isset($has_preorder_products) || !$has_preorder_products)
                 <div class="col-12">
                     <label class="aiz-megabox d-block mb-3">
